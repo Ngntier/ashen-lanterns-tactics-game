@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Lanterns — Siege of the Drowned Bell</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brandMark" aria-hidden="true"></div>
+    <div>
+      <h1>Ashen Lanterns</h1>
+      <p id="subtitle">Siege of the Drowned Bell</p>
+    </div>
+  </div>
+  <div id="missionBar">
+    <div class="missionStat"><span class="statLabel">Objective</span><strong id="objectiveText">Defeat every wraith</strong></div>
+    <div class="missionStat"><span class="statLabel">Round</span><strong id="roundText">1</strong></div>
+    <div class="missionStat"><span class="statLabel">Bell HP</span><strong id="bellText">30 / 30</strong></div>
+    <div class="missionStat"><span class="statLabel">Wraiths left</span><strong id="enemyText">0</strong></div>
+  </div>
+  <nav id="topButtons" aria-label="Game options">
+    <button id="helpButton" type="button" title="How to play (H)">? Help</button>
+    <button id="soundButton" type="button" title="Toggle sound (M)">Sound: On</button>
+    <button id="restartButton" type="button" title="Restart this battle (R)">Restart</button>
+    <button id="menuButton" type="button" title="Back to the war table">War Table</button>
+  </nav>
+</header>
+
+<main id="layout">
+  <section id="boardWrap" aria-label="Battlefield">
+    <canvas id="board" width="864" height="648"></canvas>
+    <div id="phaseBanner" aria-live="polite"></div>
+    <div id="hintBar">Select a highlighted tile to move. Blue = move range &nbsp;·&nbsp; Red = attack range &nbsp;·&nbsp; Click a wraith in range to preview the strike.</div>
+  </section>
+
+  <aside id="sidebar">
+    <section class="panel" id="turnPanel">
+      <h2><span>Turn Order</span><small id="phaseText">Your move</small></h2>
+      <ol id="turnOrder"></ol>
+    </section>
+
+    <section class="panel" id="unitPanel">
+      <h2>Unit</h2>
+      <div id="unitCard"></div>
+    </section>
+
+    <section class="panel" id="forecastPanel">
+      <h2>Strike Forecast</h2>
+      <div id="forecastCard"><p class="muted">Hover or click a wraith inside the red range to preview hit chance, damage and any counterattack before you commit.</p></div>
+    </section>
+
+    <section class="panel" id="actionPanel">
+      <h2>Actions</h2>
+      <div id="actionButtons">
+        <button id="abilityButton" type="button">Ability</button>
+        <button id="undoButton" type="button">Undo Move</button>
+        <button id="waitButton" type="button">Wait / End Turn</button>
+      </div>
+      <p id="actionHint" class="muted">Keys: WASD/arrows cursor · Enter confirm · Esc cancel · Q ability · U undo · E end turn · Tab inspect</p>
+    </section>
+
+    <section class="panel" id="logPanel">
+      <h2>Battle Log</h2>
+      <div id="battleLog" aria-live="polite"></div>
+    </section>
+  </aside>
+</main>
+
+<div id="overlay" role="dialog" aria-modal="true"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
